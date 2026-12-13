@@ -1,0 +1,110 @@
+{
+  "owner": "etcofficials",
+  "note": "Curated descriptions only. Versions, dates, release notes and download files come from each repository's GitHub releases at build time (scripts/build.mjs); nothing here is a download link.",
+  "projects": [
+    {
+      "slug": "replay",
+      "name": "REPLAY",
+      "repo": "REPLAY",
+      "category": "Music",
+      "status": "Beta",
+      "featured": true,
+      "platforms": ["Android", "Windows"],
+      "tagline": "Your music. Your moment.",
+      "description": "A music player for Android and Windows with REPLAY Intelligence (mixes and autoplay that follow your session), REPLAY Blend (one shared playlist made from friends' tastes), ETC Account with cloud sync between devices, synced lyrics and Discord status. Built on Mochy Music by realidkroo (GPL-3.0).",
+      "features": [
+        "Daylist, Super Mix, Mix 1 and Mix 2 from your own listening",
+        "Session-aware autoplay that keeps the mood",
+        "REPLAY Blend: a shared playlist and a match score with friends, on Android and Windows",
+        "ETC Account (username and password) with REPLAY Cloud sync",
+        "Synced lyrics, queue, themes (Midnight Dark, Midnight Light, Emerald, AMOLED Black, Vinyl Dusk)",
+        "Import your library from Mochy"
+      ],
+      "requirements": { "Android": "Android 8.0 or newer, arm64 phone", "Windows": "Windows 10 or 11, 64-bit, about 450 MB of disk" },
+      "logo": "assets/logos/replay.png",
+      "license": "GPL-3.0"
+    },
+    {
+      "slug": "gpufusion",
+      "name": "GPUFusion",
+      "repo": "GPUFusion",
+      "category": "System tools",
+      "status": "Released",
+      "featured": true,
+      "platforms": ["Windows"],
+      "tagline": "Know your GPUs. Put them to work.",
+      "description": "Windows GPU monitor, GPU-preference manager, benchmarks and multi-GPU workload lab, written in C++20 with Qt 6.",
+      "features": ["Live GPU monitoring", "Per-app GPU preference manager", "Benchmarks", "Multi-GPU workload lab", "SDK for extensions"],
+      "requirements": { "Windows": "Windows 10 or 11, 64-bit" },
+      "license": "MIT"
+    },
+    {
+      "slug": "lumaforge",
+      "name": "LumaForge",
+      "repo": "LumaForge",
+      "category": "Video",
+      "status": "Beta",
+      "featured": true,
+      "platforms": ["Windows"],
+      "tagline": "A video editor for modest PCs.",
+      "description": "Native Windows video editor (C++20, Qt 6, FFmpeg, Direct3D 11) built to run smoothly on modest PCs.",
+      "features": ["Native C++20 and Qt 6", "FFmpeg decoding and encoding", "Direct3D 11 preview", "Designed for modest hardware"],
+      "requirements": { "Windows": "Windows 10 or 11, 64-bit, Direct3D 11 GPU" }
+    },
+    {
+      "slug": "micfix",
+      "name": "MicFix",
+      "repo": "MicFix",
+      "category": "Audio",
+      "status": "Released",
+      "featured": false,
+      "platforms": ["Windows"],
+      "tagline": "A clean voice, in every app.",
+      "description": "Real-time microphone cleanup for Windows: removes hum, USB whine, hiss and rumble, and feeds the cleaned voice to a virtual microphone any app can use.",
+      "features": ["Removes hum, USB whine, hiss and rumble", "Real-time processing", "Virtual microphone for Discord, OBS and any app"],
+      "requirements": { "Windows": "Windows 10 or 11, 64-bit" },
+      "license": "GPL-3.0"
+    },
+    {
+      "slug": "dayos",
+      "name": "DayOS",
+      "repo": "DayOS",
+      "category": "Productivity",
+      "status": "Released",
+      "featured": false,
+      "platforms": ["Windows"],
+      "tagline": "A cozy, local-first day planner.",
+      "description": "A cozy, local-first daily planner and study companion for Windows: tasks, calendar, focus timer, exams, notes, habits and goals.",
+      "features": ["Tasks and calendar", "Focus timer", "Exams, notes, habits and goals", "Local-first: your data stays on your PC"],
+      "requirements": { "Windows": "Windows 10 or 11, 64-bit" }
+    },
+    {
+      "slug": "lumacapture",
+      "name": "LumaCapture",
+      "repo": "LumaCapture",
+      "category": "Video",
+      "status": "In Development",
+      "featured": false,
+      "platforms": ["Windows"],
+      "tagline": "Screen recording for older PCs.",
+      "description": "Lightweight screen recorder for older Windows PCs, with x264 encoding, crash-safe MKV recording, a webcam overlay and a Qt 6 interface. Its v1.0.0 release has no downloadable files yet; build it from source.",
+      "features": ["x264 encoding", "Crash-safe MKV", "Webcam overlay", "Light on older hardware"],
+      "requirements": { "Windows": "Windows 10 or 11, 64-bit" },
+      "license": "GPL-3.0"
+    },
+    {
+      "slug": "etc-labs-gen-1",
+      "name": "ETC Labs Gen 1",
+      "repo": "etc-labs-gen-1",
+      "category": "Web",
+      "status": "Experimental",
+      "featured": false,
+      "platforms": ["Web"],
+      "tagline": "A technology showcase.",
+      "description": "An independent technology showcase: a futuristic frontend, a real FastAPI backend and an admin dashboard, deployed on GitHub Pages. Not affiliated with MXT.",
+      "features": ["Frontend showcase", "FastAPI backend", "Admin dashboard"],
+      "requirements": { "Web": "Any modern browser" },
+      "homepage": "https://etcofficials.github.io/etc-labs-gen-1/"
+    }
+  ]
+}
