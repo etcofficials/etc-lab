@@ -57,7 +57,13 @@ for (const p of catalog.projects) {
     assets: r.assets.map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size, downloads: a.download_count, ...platformOf(a.name) })),
   }));
   const latest = rel.find((r) => !r.prerelease) ?? rel[0] ?? null;
-  projects.push({ ...p, repoUrl: repo.html_url, stars: repo.stargazers_count, pushed: repo.pushed_at, archived: repo.archived, homepage: p.homepage ?? repo.homepage ?? null, releases: rel, latest, status: repo.archived ? "Archived" : p.status });
+  // downloads: for each platform, the files of the newest release that has any for it (stable releases first), so a
+  // project that releases Android and Windows separately offers both, not only whichever came out last
+  const downloads = [];
+  for (const r of [...rel.filter((r) => !r.prerelease), ...rel.filter((r) => r.prerelease)])
+    for (const a of r.assets)
+      if (a.platform && !downloads.some((d) => d.platform === a.platform && d.tag !== r.tag)) downloads.push({ ...a, tag: r.tag });
+  projects.push({ ...p, repoUrl: repo.html_url, stars: repo.stargazers_count, pushed: repo.pushed_at, archived: repo.archived, homepage: p.homepage ?? repo.homepage ?? null, releases: rel, latest, downloads, status: repo.archived ? "Archived" : p.status });
 }
 
 // ---- helpers
@@ -92,13 +98,14 @@ const statusBadge = (s) => `<span class="status status-${s.toLowerCase().replace
 const platformChips = (p) => p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join("");
 
 function downloadButtons(p, { compact = false } = {}) {
-  const files = (p.latest?.assets ?? []).filter((a) => a.platform);
+  const files = p.downloads;
   if (!files.length) {
     if (p.homepage) return `<a class="btn ghost" href="${esc(p.homepage)}" rel="noopener">Open the project site</a>`;
     return `<p class="muted small">No downloadable files in its latest release yet. <a href="${esc(p.repoUrl)}" rel="noopener">Source on GitHub</a>.</p>`;
   }
+  const several = new Set(files.map((a) => a.tag)).size > 1;
   return `<div class="downloads${compact ? " compact" : ""}">${files
-    .map((a) => `<a class="btn dl" data-platform="${esc(a.platform)}" href="${esc(a.url)}" download><span class="dl-kind">${esc(a.platform)} · ${esc(a.kind)}</span><span class="dl-meta">${esc(a.name)} · ${fmtSize(a.size)}</span></a>`)
+    .map((a) => `<a class="btn dl" data-platform="${esc(a.platform)}" href="${esc(a.url)}" download><span class="dl-kind">${esc(a.platform)} · ${esc(a.kind)}</span><span class="dl-meta">${esc(a.name)}${several ? ` · ${esc(a.tag)}` : ""} · ${fmtSize(a.size)}</span></a>`)
     .join("")}</div>`;
 }
 
@@ -308,4 +315,4 @@ await write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\
 await write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "software/", "downloads/", "updates/", "about/", "contact/", ...projects.map((p) => `software/${p.slug}/`)].map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 await write(".nojekyll", "");
 console.log(`built ${projects.length} projects, ${updates.length} releases → dist/ (base ${BASE})`);
-for (const p of projects) console.log(`  ${p.name}: ${p.latest ? p.latest.tag + " · " + p.latest.assets.filter((a) => a.platform).length + " download(s)" : "no release"}`);
+for (const p of projects) console.log(`  ${p.name}: ${p.latest ? p.latest.tag + " · " + p.downloads.length + " download(s)" : "no release"}`);
