@@ -290,6 +290,56 @@ const contact = page({
 </section>`,
 });
 
+// REPLAY Listen Together invitations: https://etcofficials.github.io/etc-lab/listen/?c=<CODE>. Opens REPLAY when it's
+// installed (Android: an intent link that falls back to this page; elsewhere the replay:// link), and otherwise says
+// REPLAY is needed, links its official page and shows the code to type in after installing. The code is only read
+// from the address here, never sent anywhere; joining always happens in REPLAY, after the person taps Join.
+const listen = page({
+  title: "Listen with me · REPLAY · ETC Labs",
+  description: "An invitation to listen together on REPLAY.",
+  path: "listen/",
+  body: `<section class="page-head center listen">
+  <p class="eyebrow">REPLAY · Listen Together</p>
+  <h1>Listen with me</h1>
+  <p class="lede" id="listen-lede">You've been invited to listen together on REPLAY: the same song, at the same moment, each on your own device.</p>
+  <p class="listen-code" id="listen-code" hidden></p>
+  <p id="listen-actions" hidden>
+    <a class="btn" id="listen-open" href="#">Open in REPLAY</a>
+    <a class="btn ghost" href="${href("software/replay/")}">Get REPLAY</a>
+  </p>
+  <div class="muted" id="listen-help" hidden>
+    <p><strong>Don't have REPLAY yet?</strong> REPLAY is needed to join. Download it from its <a href="${href("software/replay/")}">official page</a>, then open REPLAY → Settings → Listen Together → Join with a code, and enter the code above.</p>
+    <p>Invitations last up to an hour. You'll see who invited you and what they're playing before you decide to join.</p>
+    <p class="small">REPLAY for Windows can't join listening sessions yet; use REPLAY on Android.</p>
+  </div>
+  <p class="muted" id="listen-bad" hidden>This link doesn't contain a valid invitation code. Ask for a new invitation, or <a href="${href("software/replay/")}">learn about REPLAY</a>.</p>
+</section>
+<script>
+(function () {
+  var raw = new URLSearchParams(location.search).get("c") || "";
+  var code = raw.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  var ok = /^[A-HJ-NP-Z2-9]{10}$/.test(code);
+  function show(id) { document.getElementById(id).hidden = false; }
+  if (!ok) { show("listen-bad"); return; }
+  var pretty = code.slice(0, 5) + "-" + code.slice(5);
+  var codeEl = document.getElementById("listen-code");
+  codeEl.textContent = "Invitation code: " + pretty;
+  show("listen-code"); show("listen-actions"); show("listen-help");
+  var android = /Android/i.test(navigator.userAgent);
+  var back = location.origin + location.pathname + "?c=" + code + "&app=missing";
+  var openUrl = android
+    ? "intent://listen/" + code + "#Intent;scheme=replay;package=com.etclabs.replay;S.browser_fallback_url=" + encodeURIComponent(back) + ";end"
+    : "replay://listen/" + code;
+  document.getElementById("listen-open").href = openUrl;
+  if (new URLSearchParams(location.search).get("app") === "missing") {
+    document.getElementById("listen-lede").textContent = "REPLAY isn't installed on this device yet. Install it, then enter the invitation code in REPLAY.";
+  } else if (android) {
+    location.href = openUrl;
+  }
+})();
+</script>`,
+});
+
 const notFound = page({
   title: "Not found · ETC Labs",
   description: "This page doesn't exist.",
@@ -310,8 +360,9 @@ await write("updates/index.html", updatesPage);
 await write("about/index.html", about);
 await write("contact/index.html", contact);
 await write("404.html", notFound);
+await write("listen/index.html", listen);
 await write("data/catalog.json", JSON.stringify(projects.map(({ releases, ...p }) => ({ ...p, latest: p.latest && { tag: p.latest.tag, date: p.latest.date, assets: p.latest.assets } })), null, 2));
-await write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+await write("robots.txt", `User-agent: *\nAllow: /\nDisallow: ${BASE}listen/\nSitemap: ${SITE}sitemap.xml\n`);
 await write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "software/", "downloads/", "updates/", "about/", "contact/", ...projects.map((p) => `software/${p.slug}/`)].map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 await write(".nojekyll", "");
 console.log(`built ${projects.length} projects, ${updates.length} releases → dist/ (base ${BASE})`);

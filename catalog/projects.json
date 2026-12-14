@@ -11,9 +11,11 @@
       "featured": true,
       "platforms": ["Android", "Windows"],
       "tagline": "Your music. Your moment.",
-      "description": "A music player for Android and Windows with a discovery-first home (suggestions with their reasons, new releases, mixes and AI playlists), lyrics that light up word by word on a backdrop taken from the song's cover, REPLAY Intelligence, REPLAY Blend (one shared playlist made from friends' tastes) and ETC Account with cloud sync between devices. Discord status on Windows. Built on Mochy Music by realidkroo (GPL-3.0).",
+      "description": "A music player for Android and Windows with a discovery-first home (suggestions with their reasons, new releases, mixes and AI playlists), lyrics that light up word by word on a backdrop taken from the song's cover, REPLAY Intelligence, Listen Together (the same song at the same moment with friends, joined from a Listen with me link), REPLAY Blend (one shared playlist made from friends' tastes) and ETC Account with cloud sync between devices. Discord status on Android and Windows. Built on Mochy Music by realidkroo (GPL-3.0).",
       "features": [
-        "A living home: suggestions with their reasons, new releases, mixes, AI playlists and moods",
+        "A living home: real song suggestions from your first minute, new releases, mixes, AI playlists and moods",
+        "Listen Together: invite friends with a Listen with me link or code and hear the same song at the same moment, each on their own phone (Android)",
+        "Discord status: Listening to REPLAY with the song, artist, cover and time (Android and Windows)",
         "Lyrics word by word where the lyrics have word timing, line by line otherwise, coloured from the song's cover",
         "Daylist, Super Mix, Mix 1 and Mix 2 from your own listening",
         "Session-aware autoplay that keeps the mood",
