@@ -16,6 +16,8 @@
         "A living home: real song suggestions from your first minute, new releases, mixes, AI playlists and moods",
         "Listen Together: invite friends with a Listen with me link or code and hear the same song at the same moment, each on their own phone (Android)",
         "Discord status: Listening to REPLAY with the song, artist, cover and time (Android and Windows)",
+        "In-app updates on Android: REPLAY tells you about a new version, downloads it and checks it is genuine (official release, SHA-256, same signing key) before Android installs it",
+        "One song at a time, with a short silence between songs; autoplay that stays with what you pick",
         "Lyrics word by word where the lyrics have word timing, line by line otherwise, coloured from the song's cover",
         "Daylist, Super Mix, Mix 1 and Mix 2 from your own listening",
         "Session-aware autoplay that keeps the mood",
