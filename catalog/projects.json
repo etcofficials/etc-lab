@@ -11,8 +11,10 @@
       "featured": true,
       "platforms": ["Android", "Windows"],
       "tagline": "Your music. Your moment.",
-      "description": "A music player for Android and Windows with REPLAY Intelligence (mixes and autoplay that follow your session), REPLAY Blend (one shared playlist made from friends' tastes), ETC Account with cloud sync between devices, synced lyrics and Discord status. Built on Mochy Music by realidkroo (GPL-3.0).",
+      "description": "A music player for Android and Windows with a discovery-first home (suggestions with their reasons, new releases, mixes and AI playlists), lyrics that light up word by word on a backdrop taken from the song's cover, REPLAY Intelligence, REPLAY Blend (one shared playlist made from friends' tastes) and ETC Account with cloud sync between devices. Discord status on Windows. Built on Mochy Music by realidkroo (GPL-3.0).",
       "features": [
+        "A living home: suggestions with their reasons, new releases, mixes, AI playlists and moods",
+        "Lyrics word by word where the lyrics have word timing, line by line otherwise, coloured from the song's cover",
         "Daylist, Super Mix, Mix 1 and Mix 2 from your own listening",
         "Session-aware autoplay that keeps the mood",
         "REPLAY Blend: a shared playlist and a match score with friends, on Android and Windows",
@@ -20,7 +22,7 @@
         "Synced lyrics, queue, themes (Midnight Dark, Midnight Light, Emerald, AMOLED Black, Vinyl Dusk)",
         "Import your library from Mochy"
       ],
-      "requirements": { "Android": "Android 8.0 or newer, arm64 phone", "Windows": "Windows 10 or 11, 64-bit, about 450 MB of disk" },
+      "requirements": { "Android": "Android 7.0 or newer, arm64 phone", "Windows": "Windows 10 or 11, 64-bit, about 450 MB of disk" },
       "logo": "assets/logos/replay.png",
       "license": "GPL-3.0"
     },
