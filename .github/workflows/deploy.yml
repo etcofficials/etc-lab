@@ -25,8 +25,8 @@ jobs:
       - name: Build the site from GitHub releases
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BASE: /etc-lab/
-          SITE_URL: https://etcofficials.github.io/etc-lab/
+          BASE: /ETC-LABS/
+          SITE_URL: https://etcofficials.github.io/ETC-LABS/
         run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

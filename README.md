@@ -2,7 +2,7 @@
 
 The home of ETC Labs software: a catalogue of every project with direct downloads.
 
-**Website:** https://etcofficials.github.io/etc-lab/
+**Website:** https://etcofficials.github.io/ETC-LABS/
 
 ## How it works
 
@@ -34,11 +34,11 @@ The site is static and data-driven. It has no backend and no tracking.
 
 ```
 node scripts/build.mjs          # Node 20+, no packages needed
-npx serve dist                  # or any static file server; open http://localhost:3000/etc-lab/
+npx serve dist                  # or any static file server; open http://localhost:3000/ETC-LABS/
 ```
 
-`BASE` sets the path the site lives under (default `/etc-lab/`), and `SITE_URL` the canonical address. In Git Bash
-on Windows, prefix with `MSYS_NO_PATHCONV=1`, so `/etc-lab/` isn't turned into a Windows path.
+`BASE` sets the path the site lives under (default `/ETC-LABS/`), and `SITE_URL` the canonical address. In Git Bash
+on Windows, prefix with `MSYS_NO_PATHCONV=1`, so `/ETC-LABS/` isn't turned into a Windows path.
 
 ## Design
 

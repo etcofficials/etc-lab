@@ -3,7 +3,7 @@
 // Reads catalog/projects.json (curated text), asks the GitHub API for each repository's releases, and writes a static
 // site to dist/. Every version, date, changelog and download link on the site comes from a real GitHub release; a
 // project without release files shows no download button. In GitHub Actions the workflow's own GITHUB_TOKEN is used
-// for the API (never written into the site). Usage: node scripts/build.mjs   (env: BASE=/etc-lab/  GITHUB_TOKEN=...)
+// for the API (never written into the site). Usage: node scripts/build.mjs   (env: BASE=/ETC-LABS/  GITHUB_TOKEN=...)
 
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -11,8 +11,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
-const BASE = (process.env.BASE ?? "/etc-lab/").replace(/\/?$/, "/");
-const SITE = process.env.SITE_URL ?? "https://etcofficials.github.io/etc-lab/";
+const BASE = (process.env.BASE ?? "/ETC-LABS/").replace(/\/?$/, "/");
+const SITE = process.env.SITE_URL ?? "https://etcofficials.github.io/ETC-LABS/";
 const token = process.env.GITHUB_TOKEN ?? "";
 
 const catalog = JSON.parse(await readFile(join(root, "catalog/projects.json"), "utf8"));
@@ -20,7 +20,7 @@ const owner = catalog.owner;
 
 async function gh(path) {
   const res = await fetch(`https://api.github.com/${path}`, {
-    headers: { Accept: "application/vnd.github+json", "User-Agent": "etc-lab-site", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    headers: { Accept: "application/vnd.github+json", "User-Agent": "etc-labs-site", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`GitHub ${path}: ${res.status} ${await res.text()}`);
@@ -290,7 +290,7 @@ const contact = page({
 </section>`,
 });
 
-// REPLAY Listen Together invitations: https://etcofficials.github.io/etc-lab/listen/?c=<CODE>. Opens REPLAY when it's
+// REPLAY Listen Together invitations: https://etcofficials.github.io/ETC-LABS/listen/?c=<CODE>. Opens REPLAY when it's
 // installed (Android: an intent link that falls back to this page; elsewhere the replay:// link), and otherwise says
 // REPLAY is needed, links its official page and shows the code to type in after installing. The code is only read
 // from the address here, never sent anywhere; joining always happens in REPLAY, after the person taps Join.
