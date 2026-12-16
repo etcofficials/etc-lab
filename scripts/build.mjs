@@ -1,4 +1,4 @@
-// ETC LAB website builder. No dependencies: Node 20+.
+// ETC LABS website builder. No dependencies: Node 20+.
 //
 // Reads catalog/projects.json (curated text), asks the GitHub API for each repository's releases, and writes a static
 // site to dist/. Every version, date, changelog and download link on the site comes from a real GitHub release; a
@@ -134,7 +134,7 @@ function page({ title, description, path, body, bodyClass = "" }) {
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="${href("")}"><span class="brand-mark">ETC</span><span class="brand-name">Labs</span></a>
+  <a class="brand" href="${href("")}"><span class="brand-mark">ETC</span><span class="brand-name">LABS</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
   <nav id="nav">
     <a href="${href("software/")}">Software</a>
@@ -149,7 +149,7 @@ function page({ title, description, path, body, bodyClass = "" }) {
 ${body}
 </main>
 <footer class="foot">
-  <div><span class="brand-mark">ETC</span> Labs · Software made with care.</div>
+  <div><span class="brand-mark">ETC</span> LABS · Software made with care.</div>
   <div class="foot-links"><a href="mailto:etcofficials28@gmail.com">etcofficials28@gmail.com</a><a href="https://www.instagram.com/etcofficials?bqrl=MWw0N3RydTVxemR1Mw==" rel="noopener">Instagram @etcofficials</a><a href="https://github.com/${owner}" rel="noopener">GitHub</a></div>
   <div class="muted small">Downloads link straight to GitHub releases. Built ${fmtDate(new Date())}.</div>
 </footer>
@@ -175,13 +175,13 @@ const card = (p) => `<article class="card" data-name="${esc(p.name.toLowerCase()
 </article>`;
 
 const home = page({
-  title: "ETC Labs · Software",
-  description: "ETC Labs makes software for Android and Windows: REPLAY, GPUFusion, LumaForge, MicFix, DayOS and more. Download the latest releases.",
+  title: "ETC LABS · Software",
+  description: "ETC LABS makes software for Android and Windows: REPLAY, GPUFusion, LumaForge, MicFix, DayOS and more. Download the latest releases.",
   path: "",
   bodyClass: "home",
   body: `
 <section class="hero">
-  <p class="eyebrow">ETC Labs</p>
+  <p class="eyebrow">ETC LABS</p>
   <h1>Small tools, <em>made properly.</em></h1>
   <p class="lede">Music, video, audio, system and productivity software for Android and Windows. Built to run well on ordinary computers and phones, and published openly on GitHub.</p>
   <div class="hero-actions"><a class="btn" href="${href("software/")}">Browse the software</a><a class="btn ghost" href="${href("downloads/")}">Downloads</a></div>
@@ -195,12 +195,12 @@ const home = page({
   <div><h2>By platform</h2><ul class="plain">${platforms.map((pl) => `<li><a href="${href(`software/?platform=${encodeURIComponent(pl)}`)}">${esc(pl)}</a><span class="muted"> · ${projects.filter((p) => p.platforms.includes(pl)).length}</span></li>`).join("")}</ul>
   <h2 class="mt">By category</h2><ul class="plain">${categories.map((c) => `<li><a href="${href(`software/?category=${encodeURIComponent(c)}`)}">${esc(c)}</a></li>`).join("")}</ul></div>
 </section>
-<section class="about-strip"><h2>About ETC Labs</h2><p>ETC Labs is an independent software maker. Every project here is built and maintained in the open, with its source on GitHub and releases you can download directly. <a href="${href("about/")}">More about us</a>.</p></section>`,
+<section class="about-strip"><h2>About ETC LABS</h2><p>ETC LABS is an independent software maker. Every project here is built and maintained in the open, with its source on GitHub and releases you can download directly. <a href="${href("about/")}">More about us</a>.</p></section>`,
 });
 
 const software = page({
-  title: "Software · ETC Labs",
-  description: "Every ETC Labs project: search, filter by platform and category, and see the latest version.",
+  title: "Software · ETC LABS",
+  description: "Every ETC LABS project: search, filter by platform and category, and see the latest version.",
   path: "software/",
   body: `
 <section class="page-head"><p class="eyebrow">Catalogue</p><h1>Software</h1><p class="lede">${projects.length} projects. Status, versions and downloads come from each project's GitHub releases.</p></section>
@@ -216,7 +216,7 @@ const software = page({
 });
 
 const detail = (p) => page({
-  title: `${p.name} · ETC Labs`,
+  title: `${p.name} · ETC LABS`,
   description: `${p.name}: ${p.tagline} ${p.description}`.slice(0, 300),
   path: `software/${p.slug}/`,
   body: `
@@ -245,8 +245,8 @@ const detail = (p) => page({
 });
 
 const downloads = page({
-  title: "Downloads · ETC Labs",
-  description: "Direct downloads of the latest ETC Labs releases for Windows and Android, straight from GitHub.",
+  title: "Downloads · ETC LABS",
+  description: "Direct downloads of the latest ETC LABS releases for Windows and Android, straight from GitHub.",
   path: "downloads/",
   body: `
 <section class="page-head"><p class="eyebrow">Downloads</p><h1>Get the latest</h1><p class="lede">Every button below is a file attached to the project's latest GitHub release. Your platform is highlighted.</p></section>
@@ -254,8 +254,8 @@ const downloads = page({
 });
 
 const updatesPage = page({
-  title: "Updates · ETC Labs",
-  description: "Recently published ETC Labs releases with their notes.",
+  title: "Updates · ETC LABS",
+  description: "Recently published ETC LABS releases with their notes.",
   path: "updates/",
   body: `
 <section class="page-head"><p class="eyebrow">Updates</p><h1>What's new</h1></section>
@@ -263,23 +263,25 @@ const updatesPage = page({
 });
 
 const about = page({
-  title: "About · ETC Labs",
-  description: "ETC Labs is an independent software maker publishing its projects openly on GitHub.",
+  title: "About · ETC LABS",
+  description: "ETC LABS designs, builds and publishes its own software for Android and Windows, including REPLAY.",
   path: "about/",
   body: `
-<section class="page-head"><p class="eyebrow">About</p><h1>ETC Labs</h1></section>
+<section class="page-head"><p class="eyebrow">About</p><h1>ETC LABS</h1></section>
 <section class="prose">
-  <p class="big">ETC Labs is an independent software maker. We build tools we want to use ourselves: a music player, a video editor, a screen recorder, a microphone cleaner, a GPU lab and a day planner.</p>
-  <p>Most of our software is for Windows, and REPLAY also runs on Android. We design for ordinary hardware first, so the apps stay light on older PCs and phones.</p>
-  <p>Everything is published on <a href="https://github.com/${owner}" rel="noopener">GitHub</a>: the source, the releases and their notes. This site reads those releases directly, so what you see here is what's actually published.</p>
+  <p class="big">ETC LABS is an independent software company. We design, build and publish our own apps: REPLAY for music, LumaForge for video editing, LumaCapture for screen recording, MicFix for clean microphone audio, GPUFusion for graphics cards and DayOS for planning the day.</p>
+  <p>We build for the computers and phones people actually own. Our apps are made to stay fast and light on older PCs and everyday phones, and to respect the people who use them: no ads, no tracking for its own sake, and updates you choose to install.</p>
+  <p>Our software is open source and published on <a href="https://github.com/${owner}" rel="noopener">GitHub</a>, with every release and its notes. This site reads those releases directly, so the versions and downloads you see here are exactly what's published.</p>
+  <h2>Community and support</h2>
+  <p>Join the <a href="https://discord.gg/dBdV8BDQQB" rel="noopener">ETC LABS Discord</a> for updates, previews and help, write to <a href="mailto:etcofficials28@gmail.com">etcofficials28@gmail.com</a>, or follow <a href="https://www.instagram.com/etcofficials?bqrl=MWw0N3RydTVxemR1Mw==" rel="noopener">@etcofficials</a> on Instagram.</p>
   <h2>The software</h2>
   <ul class="plain">${projects.map((p) => `<li><a href="${href(`software/${p.slug}/`)}">${esc(p.name)}</a> <span class="muted">· ${esc(p.tagline)}</span></li>`).join("")}</ul>
 </section>`,
 });
 
 const contact = page({
-  title: "Contact · ETC Labs",
-  description: "Get in touch with ETC Labs by email or on Instagram.",
+  title: "Contact · ETC LABS",
+  description: "Get in touch with ETC LABS by email or on Instagram.",
   path: "contact/",
   body: `
 <section class="page-head"><p class="eyebrow">Contact</p><h1>Say hello</h1></section>
@@ -295,7 +297,7 @@ const contact = page({
 // REPLAY is needed, links its official page and shows the code to type in after installing. The code is only read
 // from the address here, never sent anywhere; joining always happens in REPLAY, after the person taps Join.
 const listen = page({
-  title: "Listen with me · REPLAY · ETC Labs",
+  title: "Listen with me · REPLAY · ETC LABS",
   description: "An invitation to listen together on REPLAY.",
   path: "listen/",
   body: `<section class="page-head center listen">
@@ -310,7 +312,7 @@ const listen = page({
   <div class="muted" id="listen-help" hidden>
     <p><strong>Don't have REPLAY yet?</strong> REPLAY is needed to join. Download it from its <a href="${href("software/replay/")}">official page</a>, then open REPLAY → Settings → Listen Together → Join with a code, and enter the code above.</p>
     <p>Invitations last up to an hour. You'll see who invited you and what they're playing before you decide to join.</p>
-    <p class="small">REPLAY for Windows can't join listening sessions yet; use REPLAY on Android.</p>
+    <p class="small">Works with REPLAY on Android and on Windows.</p>
   </div>
   <p class="muted" id="listen-bad" hidden>This link doesn't contain a valid invitation code. Ask for a new invitation, or <a href="${href("software/replay/")}">learn about REPLAY</a>.</p>
 </section>
@@ -341,7 +343,7 @@ const listen = page({
 });
 
 const notFound = page({
-  title: "Not found · ETC Labs",
+  title: "Not found · ETC LABS",
   description: "This page doesn't exist.",
   path: "404.html",
   body: `<section class="page-head center"><p class="eyebrow">404</p><h1>Nothing here.</h1><p class="lede">The page you were looking for doesn't exist, or has moved.</p><p><a class="btn" href="${href("")}">Back home</a> <a class="btn ghost" href="${href("software/")}">Browse software</a></p></section>`,

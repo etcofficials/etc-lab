@@ -1,6 +1,6 @@
-# ETC LAB
+# ETC LABS
 
-The home of ETC Labs software: a catalogue of every project with direct downloads.
+The home of ETC LABS software: a catalogue of every project with direct downloads.
 
 **Website:** https://etcofficials.github.io/ETC-LABS/
 
@@ -52,5 +52,5 @@ on Windows, prefix with `MSYS_NO_PATHCONV=1`, so `/ETC-LABS/` isn't turned into 
 
 ## Contact
 
-ETC Labs · etcofficials28@gmail.com ·
+ETC LABS · etcofficials28@gmail.com ·
 [Instagram @etcofficials](https://www.instagram.com/etcofficials?bqrl=MWw0N3RydTVxemR1Mw==)

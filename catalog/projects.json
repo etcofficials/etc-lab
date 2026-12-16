@@ -7,26 +7,32 @@
       "name": "REPLAY",
       "repo": "REPLAY",
       "category": "Music",
-      "status": "Beta",
+      "status": "Stable",
       "featured": true,
-      "platforms": ["Android", "Windows"],
-      "tagline": "Your music. Your moment.",
-      "description": "A music player for Android and Windows with a discovery-first home (suggestions with their reasons, new releases, mixes and AI playlists), lyrics that light up word by word on a backdrop taken from the song's cover, REPLAY Intelligence, Listen Together (the same song at the same moment with friends, joined from a Listen with me link), REPLAY Blend (one shared playlist made from friends' tastes) and ETC Account with cloud sync between devices. Discord status on Android and Windows. Built on Mochy Music by realidkroo (GPL-3.0).",
-      "features": [
-        "A living home: real song suggestions from your first minute, new releases, mixes, AI playlists and moods",
-        "Listen Together: invite friends with a Listen with me link or code and hear the same song at the same moment, each on their own phone (Android)",
-        "Discord status: Listening to REPLAY with the song, artist, cover and time (Android and Windows)",
-        "In-app updates on Android: REPLAY tells you about a new version, downloads it and checks it is genuine (official release, SHA-256, same signing key) before Android installs it",
-        "One song at a time, with a short silence between songs; autoplay that stays with what you pick",
-        "Lyrics word by word where the lyrics have word timing, line by line otherwise, coloured from the song's cover",
-        "Daylist, Super Mix, Mix 1 and Mix 2 from your own listening",
-        "Session-aware autoplay that keeps the mood",
-        "REPLAY Blend: a shared playlist and a match score with friends, on Android and Windows",
-        "ETC Account (username and password) with REPLAY Cloud sync",
-        "Synced lyrics, queue, themes (Midnight Dark, Midnight Light, Emerald, AMOLED Black, Vinyl Dusk)",
-        "Import your library from Mochy"
+      "platforms": [
+        "Android",
+        "Windows"
       ],
-      "requirements": { "Android": "Android 7.0 or newer, arm64 phone", "Windows": "Windows 10 or 11, 64-bit, about 450 MB of disk" },
+      "tagline": "Your music. Your moment.",
+      "description": "REPLAY is ETC LABS' music streaming and discovery app for Android and Windows. It opens on music picked for you, keeps going with songs that fit what you're listening to, and keeps your likes, playlists and history the same on your phone and your PC. Friends can listen along with you in sync, and your Discord status shows what's playing. Free, with no ads.",
+      "features": [
+        "Suggested for You, with the reason behind every pick",
+        "New Releases, Trending, Super Mix, the Daylist and mood and genre mixes from your own listening",
+        "Type a few words and REPLAY makes a mix from them, ranked to your taste",
+        "Recommendations for the song that's playing, right in Up Next",
+        "Liked songs, playlists you create, rename and reorder, saved albums and artists, and full listening history",
+        "Listen Along: friends join what you're playing, in sync, from a code or a link (Android and Windows)",
+        "Blend: one shared playlist made from several people's tastes",
+        "Discord status shows the song you're listening to",
+        "One ETC Account keeps your library the same on Android and Windows",
+        "Word-by-word synced lyrics and colours taken from the song's artwork",
+        "A December Recap of your month, from your real listening",
+        "Updates arrive inside the app on both Android and Windows, checked before they install"
+      ],
+      "requirements": {
+        "Android": "Android 7.0 or newer, 64-bit (arm64) phone",
+        "Windows": "Windows 10 or 11, 64-bit, about 450 MB of disk"
+      },
       "logo": "assets/logos/replay.png",
       "license": "GPL-3.0"
     },
@@ -37,11 +43,21 @@
       "category": "System tools",
       "status": "Released",
       "featured": true,
-      "platforms": ["Windows"],
+      "platforms": [
+        "Windows"
+      ],
       "tagline": "Know your GPUs. Put them to work.",
       "description": "Windows GPU monitor, GPU-preference manager, benchmarks and multi-GPU workload lab, written in C++20 with Qt 6.",
-      "features": ["Live GPU monitoring", "Per-app GPU preference manager", "Benchmarks", "Multi-GPU workload lab", "SDK for extensions"],
-      "requirements": { "Windows": "Windows 10 or 11, 64-bit" },
+      "features": [
+        "Live GPU monitoring",
+        "Per-app GPU preference manager",
+        "Benchmarks",
+        "Multi-GPU workload lab",
+        "SDK for extensions"
+      ],
+      "requirements": {
+        "Windows": "Windows 10 or 11, 64-bit"
+      },
       "license": "MIT"
     },
     {
@@ -51,11 +67,20 @@
       "category": "Video",
       "status": "Beta",
       "featured": true,
-      "platforms": ["Windows"],
+      "platforms": [
+        "Windows"
+      ],
       "tagline": "A video editor for modest PCs.",
       "description": "Native Windows video editor (C++20, Qt 6, FFmpeg, Direct3D 11) built to run smoothly on modest PCs.",
-      "features": ["Native C++20 and Qt 6", "FFmpeg decoding and encoding", "Direct3D 11 preview", "Designed for modest hardware"],
-      "requirements": { "Windows": "Windows 10 or 11, 64-bit, Direct3D 11 GPU" }
+      "features": [
+        "Native C++20 and Qt 6",
+        "FFmpeg decoding and encoding",
+        "Direct3D 11 preview",
+        "Designed for modest hardware"
+      ],
+      "requirements": {
+        "Windows": "Windows 10 or 11, 64-bit, Direct3D 11 GPU"
+      }
     },
     {
       "slug": "micfix",
@@ -64,11 +89,19 @@
       "category": "Audio",
       "status": "Released",
       "featured": false,
-      "platforms": ["Windows"],
+      "platforms": [
+        "Windows"
+      ],
       "tagline": "A clean voice, in every app.",
       "description": "Real-time microphone cleanup for Windows: removes hum, USB whine, hiss and rumble, and feeds the cleaned voice to a virtual microphone any app can use.",
-      "features": ["Removes hum, USB whine, hiss and rumble", "Real-time processing", "Virtual microphone for Discord, OBS and any app"],
-      "requirements": { "Windows": "Windows 10 or 11, 64-bit" },
+      "features": [
+        "Removes hum, USB whine, hiss and rumble",
+        "Real-time processing",
+        "Virtual microphone for Discord, OBS and any app"
+      ],
+      "requirements": {
+        "Windows": "Windows 10 or 11, 64-bit"
+      },
       "license": "GPL-3.0"
     },
     {
@@ -78,11 +111,20 @@
       "category": "Productivity",
       "status": "Released",
       "featured": false,
-      "platforms": ["Windows"],
+      "platforms": [
+        "Windows"
+      ],
       "tagline": "A cozy, local-first day planner.",
       "description": "A cozy, local-first daily planner and study companion for Windows: tasks, calendar, focus timer, exams, notes, habits and goals.",
-      "features": ["Tasks and calendar", "Focus timer", "Exams, notes, habits and goals", "Local-first: your data stays on your PC"],
-      "requirements": { "Windows": "Windows 10 or 11, 64-bit" }
+      "features": [
+        "Tasks and calendar",
+        "Focus timer",
+        "Exams, notes, habits and goals",
+        "Local-first: your data stays on your PC"
+      ],
+      "requirements": {
+        "Windows": "Windows 10 or 11, 64-bit"
+      }
     },
     {
       "slug": "lumacapture",
@@ -91,11 +133,20 @@
       "category": "Video",
       "status": "In Development",
       "featured": false,
-      "platforms": ["Windows"],
+      "platforms": [
+        "Windows"
+      ],
       "tagline": "Screen recording for older PCs.",
       "description": "Lightweight screen recorder for older Windows PCs, with x264 encoding, crash-safe MKV recording, a webcam overlay and a Qt 6 interface. Its v1.0.0 release has no downloadable files yet; build it from source.",
-      "features": ["x264 encoding", "Crash-safe MKV", "Webcam overlay", "Light on older hardware"],
-      "requirements": { "Windows": "Windows 10 or 11, 64-bit" },
+      "features": [
+        "x264 encoding",
+        "Crash-safe MKV",
+        "Webcam overlay",
+        "Light on older hardware"
+      ],
+      "requirements": {
+        "Windows": "Windows 10 or 11, 64-bit"
+      },
       "license": "GPL-3.0"
     },
     {
@@ -105,11 +156,19 @@
       "category": "Web",
       "status": "Experimental",
       "featured": false,
-      "platforms": ["Web"],
+      "platforms": [
+        "Web"
+      ],
       "tagline": "A technology showcase.",
       "description": "An independent technology showcase: a futuristic frontend, a real FastAPI backend and an admin dashboard, deployed on GitHub Pages. Not affiliated with MXT.",
-      "features": ["Frontend showcase", "FastAPI backend", "Admin dashboard"],
-      "requirements": { "Web": "Any modern browser" },
+      "features": [
+        "Frontend showcase",
+        "FastAPI backend",
+        "Admin dashboard"
+      ],
+      "requirements": {
+        "Web": "Any modern browser"
+      },
       "homepage": "https://etcofficials.github.io/etc-labs-gen-1/"
     }
   ]
