@@ -178,3 +178,77 @@ dl { margin: 0; } dt { font-weight: 600; font-size: 14px; } dd { margin: 0 0 10p
   .reveal { opacity: 1; transform: none; }
   @view-transition { navigation: none; }
 }
+
+/* ---- long words, links and checksums never push the page wider than the screen */
+main, .notes, .prose, .lede, p, li, dd, figcaption { overflow-wrap: anywhere; }
+.detail-grid > *, .split > *, .platforms > *, .feature-groups > * { min-width: 0; }
+.notes code { word-break: break-all; }
+
+/* ---- home: REPLAY spotlight. Type does the work; the two phones overlap like prints on a desk, nothing glows */
+.spotlight { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 80px 0; border-bottom: 1px solid var(--rule); }
+.spot-title { font: 400 clamp(56px, 8vw, 104px)/.95 var(--serif); letter-spacing: -.02em; margin: 0; }
+.spot-tag { font: italic 400 clamp(22px, 2.4vw, 30px)/1.2 var(--serif); color: var(--signal); margin: 6px 0 18px; }
+.btn-meta { font-weight: 500; opacity: .7; font-size: 13px; }
+.spot-shots { position: relative; height: 520px; }
+.spot-shots img { position: absolute; width: 46%; height: auto; border-radius: 22px; border: 1px solid var(--rule); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.spot-shots img:first-child { left: 8%; top: 0; transform: rotate(-3deg); }
+.spot-shots img:last-child { right: 6%; top: 48px; transform: rotate(2.5deg); }
+
+/* ---- product page */
+.prod-hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: end; padding: 72px 0 48px; border-bottom: 1px solid var(--rule); }
+.prod-id h1 { font-size: clamp(64px, 9vw, 120px); margin: 8px 0 0; letter-spacing: -.02em; }
+.prod-tagline { font: italic 400 clamp(24px, 2.6vw, 34px)/1.2 var(--serif); color: var(--signal); margin: 4px 0 20px; }
+.prod-get { display: grid; gap: 12px; }
+.get-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
+.get-row > div { display: grid; gap: 2px; }
+.prod-shots { margin: 40px 0 8px; }
+.shot-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 220px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 18px; scrollbar-width: thin; }
+.shot { margin: 0; scroll-snap-align: start; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--rule); background: var(--paper-2); }
+.shot figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; line-height: 1.4; }
+.prod-features { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+.feature-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 64px; margin-top: 24px; }
+.fgroup h3 { font: 400 26px/1.1 var(--serif); margin-bottom: 12px; padding-top: 14px; border-top: 2px solid var(--signal); display: inline-block; }
+.fgroup ul { list-style: none; padding: 0; margin: 0; }
+.fgroup li { padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+.fgroup li:last-child { border-bottom: 0; }
+.prod-desktop { padding: 56px 0 8px; }
+.prod-desktop .shot img { border-radius: 12px; }
+.prod-platforms { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+.platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; margin-top: 24px; }
+.platform { padding: 28px; }
+.platform + .platform { border-left: 1px solid var(--rule); }
+.platform-title { font: 400 34px/1.05 var(--serif); margin: 0 0 6px; }
+.platform h4 { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 26px 0 8px; }
+.steps { margin: 0; padding-left: 20px; } .steps li { margin: 6px 0; }
+.prod-faq { padding: 56px 0; border-bottom: 1px solid var(--rule); max-width: 820px; }
+.faq { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; padding: 18px 0; font: 500 18px/1.35 var(--sans); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--signal); font-size: 22px; line-height: 1; transition: transform .2s var(--ease); }
+.faq[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 0 0 18px; color: var(--ink-2); max-width: 680px; }
+.prod-support { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+.support-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+.support-list a { display: grid; gap: 4px; padding: 18px 18px 18px 0; text-decoration: none; }
+.prod-history { padding: 56px 0 0; }
+.legal { margin-top: 28px; max-width: 760px; }
+
+@media (max-width: 900px) {
+  .spotlight, .prod-hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+  .spot-shots { height: 420px; max-width: 460px; }
+  .feature-groups, .platforms { grid-template-columns: 1fr; }
+  .platform + .platform { border-left: 0; border-top: 1px solid var(--rule); }
+  .support-list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  main { padding: 0 16px 64px; }
+  .get-row { flex-direction: column; align-items: stretch; }
+  .get-row .btn { justify-content: center; }
+  .spot-shots { height: 340px; }
+  .platform { padding: 20px; }
+  .support-list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+.btn { white-space: nowrap; }

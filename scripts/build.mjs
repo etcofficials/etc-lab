@@ -76,7 +76,7 @@ const monogram = (name) => name.replace(/[^A-Za-z0-9 ]/g, "").split(" ").map((w)
 
 // release notes: a small, safe Markdown subset (headings, lists, bold, code, links)
 // the credit footer every REPLAY release carries is shown once, in the page's Source panel, not repeated per release
-const notesOf = (text) => String(text ?? "").replace(/\r/g, "").replace(/\n*---\s*\n+REPLAY is free software under GPL-3\.0, developed by ETC LABS[^\n]*\s*$/, "").replace(/ETC Labs/g, "ETC LABS");
+const notesOf = (text) => String(text ?? "").replace(/\r/g, "").replace(/\n[ \t]+(?=\S)/g, " ").replace(/\n*---\s*\n+REPLAY is free software under GPL-3\.0, developed by ETC LABS[^\n]*\s*$/, "").replace(/ETC Labs/g, "ETC LABS");
 
 // a product page lists its stable releases, newest six (all of them when there is no stable release yet); the full
 // history, betas included, stays on GitHub and on the Updates page
@@ -144,11 +144,11 @@ function page({ title, description, path, body, bodyClass = "" }) {
   <a class="brand" href="${href("")}"><span class="brand-mark">ETC</span><span class="brand-name">LABS</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
   <nav id="nav">
-    <a href="${href("software/")}">Software</a>
+    <a href="${href("software/")}">Apps</a>
     <a href="${href("downloads/")}">Downloads</a>
     <a href="${href("updates/")}">Updates</a>
     <a href="${href("about/")}">About</a>
-    <a href="${href("contact/")}">Contact</a>
+    <a href="${href("contact/")}">Support</a>
     <button class="theme-toggle" aria-label="Switch between light and dark theme"><span class="sun">Light</span><span class="moon">Dark</span></button>
   </nav>
 </header>
@@ -157,7 +157,7 @@ ${body}
 </main>
 <footer class="foot">
   <div><span class="brand-mark">ETC</span> LABS · Software made with care.</div>
-  <div class="foot-links"><a href="mailto:etcofficials28@gmail.com">etcofficials28@gmail.com</a><a href="https://www.instagram.com/etcofficials?bqrl=MWw0N3RydTVxemR1Mw==" rel="noopener">Instagram @etcofficials</a><a href="https://github.com/${owner}" rel="noopener">GitHub</a></div>
+  <div class="foot-links"><a href="https://discord.gg/dBdV8BDQQB" rel="noopener">Discord</a><a href="mailto:etcofficials28@gmail.com">etcofficials28@gmail.com</a><a href="https://www.instagram.com/etcofficials?bqrl=MWw0N3RydTVxemR1Mw==" rel="noopener">Instagram @etcofficials</a><a href="https://github.com/${owner}" rel="noopener">GitHub</a></div>
   <div class="muted small">Downloads link straight to GitHub releases. Built ${fmtDate(new Date())}.</div>
 </footer>
 <script src="${href("assets/site.js")}" defer></script>
@@ -193,9 +193,27 @@ const home = page({
   <p class="lede">Music, video, audio, system and productivity software for Android and Windows. Built to run well on ordinary computers and phones, and published openly on GitHub.</p>
   <div class="hero-actions"><a class="btn" href="${href("software/")}">Browse the software</a><a class="btn ghost" href="${href("downloads/")}">Downloads</a></div>
 </section>
+${(() => {
+  const r = projects.find((p) => p.slug === "replay");
+  if (!r) return "";
+  const files = r.downloads.filter((d) => d.kind !== "Checksums" && d.platform);
+  return `<section class="spotlight">
+  <div class="spot-copy">
+    <p class="eyebrow">Our music app</p>
+    <h2 class="spot-title">REPLAY</h2>
+    <p class="spot-tag">${esc(r.tagline)}</p>
+    <p class="lede">Music picked for you, a library that follows you from phone to PC, and friends listening along in sync. Free, with no ads, on Android and Windows.</p>
+    <div class="hero-actions">${files.map((d) => `<a class="btn" href="${esc(d.url)}" data-platform="${esc(d.platform)}" download>${esc(d.platform)} <span class="btn-meta">${esc(d.tag.replace(/^[a-z]+-v/i, "v"))}</span></a>`).join("")}<a class="btn ghost" href="${href("software/replay/")}">About REPLAY</a></div>
+  </div>
+  <div class="spot-shots" aria-hidden="true">
+    <img src="${href("assets/screens/replay/android-home.jpg")}" width="540" height="1200" alt="" decoding="async">
+    <img src="${href("assets/screens/replay/android-player.jpg")}" width="540" height="1200" alt="" loading="lazy" decoding="async">
+  </div>
+</section>`;
+})()}
 <section class="featured">
-  <div class="section-head"><h2>Featured</h2><a href="${href("software/")}" class="more">All software →</a></div>
-  <div class="feature-grid">${featured.map((p, i) => `<a class="feature f${i}" href="${href(`software/${p.slug}/`)}">${logo(p, "lg")}<div><p class="muted small">${esc(p.category)} · ${esc(p.platforms.join(" & "))}</p><h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p><p class="ver">${p.latest ? `Latest ${esc(p.latest.tag)} · ${fmtDate(p.latest.date)}` : "Not released yet"}</p></div></a>`).join("")}</div>
+  <div class="section-head"><h2>More from ETC LABS</h2><a href="${href("software/")}" class="more">All software →</a></div>
+  <div class="feature-grid">${featured.filter((p) => p.slug !== "replay").map((p, i) => `<a class="feature f${i}" href="${href(`software/${p.slug}/`)}">${logo(p, "lg")}<div><p class="muted small">${esc(p.category)} · ${esc(p.platforms.join(" & "))}</p><h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p><p class="ver">${p.latest ? `Latest ${esc(p.latest.tag)} · ${fmtDate(p.latest.date)}` : "Not released yet"}</p></div></a>`).join("")}</div>
 </section>
 <section class="split">
   <div><h2>Latest releases</h2><ol class="timeline">${updates.slice(0, 5).map(({ p, r }) => `<li><time>${fmtDate(r.date)}</time><a href="${href(`software/${p.slug}/`)}">${esc(p.name)} ${esc(r.tag)}</a></li>`).join("")}</ol><a class="more" href="${href("updates/")}">All updates →</a></div>
@@ -222,7 +240,107 @@ const software = page({
 <p id="none" class="muted" hidden>No software matches those filters.</p>`,
 });
 
-const detail = (p) => page({
+// ---- product page (REPLAY): everything here comes from the catalogue and the project's own GitHub releases
+
+// the newest stable release that carries a file for [platform], with that file
+const platformRelease = (p, platform) => {
+  for (const r of [...p.releases.filter((x) => !x.prerelease), ...p.releases.filter((x) => x.prerelease)]) {
+    const file = r.assets.find((a) => a.platform === platform && a.kind !== "Checksums");
+    if (file) return { r, file };
+  }
+  return null;
+};
+
+// the first section of a release's notes (its headline changes), for "What's new"
+const firstSection = (notes) => {
+  const lines = notesOf(notes).split("\n");
+  const start = lines.findIndex((l) => /^###\s/.test(l));
+  if (start < 0) return notesOf(notes).split("\n").slice(0, 8).join("\n");
+  const end = lines.findIndex((l, i) => i > start && /^###\s/.test(l));
+  return lines.slice(start, end < 0 ? undefined : end).join("\n");
+};
+
+const shot = (p, file, caption, w, h, eager = false) =>
+  `<figure class="shot"><img src="${href(`assets/screens/${p.slug}/${file}`)}" width="${w}" height="${h}" alt="${esc(caption)}" ${eager ? "" : 'loading="lazy" '}decoding="async"><figcaption>${esc(caption)}</figcaption></figure>`;
+
+const product = (p) => {
+  const plats = p.platforms.map((pl) => ({ pl, got: platformRelease(p, pl) }));
+  const getRow = ({ pl, got }) => got
+    ? `<div class="get-row"><div><strong>${esc(pl)}</strong><span class="muted small">${esc(got.r.tag.replace(/^[a-z]+-v/i, "v"))} · ${fmtDate(got.r.date)} · ${fmtSize(got.file.size)}</span></div><a class="btn" href="${esc(got.file.url)}" data-platform="${esc(pl)}" download>Download for ${esc(pl)}</a></div>`
+    : `<div class="get-row"><div><strong>${esc(pl)}</strong><span class="muted small">No release yet</span></div></div>`;
+  const platformBlock = ({ pl, got }) => `
+    <article class="platform" id="${esc(pl.toLowerCase())}">
+      <p class="eyebrow">${esc(pl)}</p>
+      <h3 class="platform-title">${got ? `REPLAY ${esc(got.r.tag.replace(/^[a-z]+-v/i, ""))}` : "Coming soon"}</h3>
+      ${got ? `<p class="muted small">Released ${fmtDate(got.r.date)} · ${esc(got.file.name)} · ${fmtSize(got.file.size)}</p>
+      <p><a class="btn" href="${esc(got.file.url)}" data-platform="${esc(pl)}" download>Download for ${esc(pl)}</a></p>` : ""}
+      <h4>Install</h4>
+      <ol class="steps">${(p.install?.[pl] ?? []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+      <h4>Requirements</h4>
+      <p>${esc(p.requirements?.[pl] ?? "")}</p>
+      ${got ? `<h4>What's new</h4><div class="notes">${md(firstSection(got.r.notes))}</div><p class="small"><a href="${esc(got.r.url)}" rel="noopener">Full release notes and checksum →</a></p>` : ""}
+    </article>`;
+  return page({
+    title: `${p.name} · ETC LABS`,
+    description: `${p.name} by ETC LABS: ${p.description}`.slice(0, 300),
+    path: `software/${p.slug}/`,
+    bodyClass: "product",
+    body: `
+<section class="prod-hero">
+  <div class="prod-id">
+    ${logo(p, "xl")}
+    <p class="eyebrow">${esc(p.category)} · ETC LABS</p>
+    <h1>${esc(p.name)}</h1>
+    <p class="prod-tagline">${esc(p.tagline)}</p>
+    <p class="lede">${esc(p.description)}</p>
+  </div>
+  <div class="prod-get" aria-label="Downloads">
+    ${plats.map(getRow).join("")}
+    <p class="small muted">Free · No ads · Files come straight from <a href="${esc(p.repoUrl)}/releases" rel="noopener">GitHub releases</a></p>
+  </div>
+</section>
+
+<section class="prod-shots" aria-label="Screenshots">
+  <div class="shot-strip">${(p.screens?.phone ?? []).map(([f, c], i) => shot(p, f, c, 540, 1200, i < 2)).join("")}</div>
+</section>
+
+<section class="prod-features">
+  <h2>What ${esc(p.name)} does</h2>
+  <div class="feature-groups">${(p.featureGroups ?? []).map((g) => `<div class="fgroup"><h3>${esc(g.title)}</h3><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+</section>
+
+${(p.screens?.desktop ?? []).length ? `<section class="prod-desktop">${p.screens.desktop.map(([f, c]) => shot(p, f, c, 1000, 617)).join("")}</section>` : ""}
+
+<section class="prod-platforms" id="download">
+  <h2>Download</h2>
+  <div class="platforms">${plats.map(platformBlock).join("")}</div>
+</section>
+
+<section class="prod-faq">
+  <h2>Questions</h2>
+  ${(p.faq ?? []).map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+</section>
+
+<section class="prod-support">
+  <h2>Support and community</h2>
+  <ul class="support-list">
+    <li><a href="https://discord.gg/dBdV8BDQQB" rel="noopener"><strong>Discord</strong><span class="muted small">Updates, previews, help and feedback</span></a></li>
+    <li><a href="mailto:etcofficials28@gmail.com"><strong>Email</strong><span class="muted small">etcofficials28@gmail.com</span></a></li>
+    <li><a href="https://www.instagram.com/etcofficials?bqrl=MWw0N3RydTVxemR1Mw==" rel="noopener"><strong>Instagram</strong><span class="muted small">@etcofficials</span></a></li>
+    <li><a href="${esc(p.repoUrl)}/issues" rel="noopener"><strong>Report a bug</strong><span class="muted small">GitHub Issues</span></a></li>
+  </ul>
+</section>
+
+<section class="prod-history">
+  <h2>Release history</h2>
+  ${shownReleases(p).map((r) => `<details class="release"><summary><strong>${esc(r.name)}</strong> <span class="muted">${esc(r.tag)} · ${fmtDate(r.date)}</span></summary><div class="notes">${md(notesOf(r.notes)) || '<p class="muted">No release notes.</p>'}</div><a class="small" href="${esc(r.url)}" rel="noopener">On GitHub →</a></details>`).join("")}
+  <p class="small"><a href="${esc(p.repoUrl)}/releases" rel="noopener">Every release, including betas →</a></p>
+  <p class="small muted legal">${esc(p.name)} is free software under ${esc(p.license ?? "GPL-3.0")}. Developed by ETC LABS from the open-source Mochy Music project by realidkroo. <a href="${esc(p.repoUrl)}#license-and-acknowledgements" rel="noopener">Acknowledgements</a> · <a href="${esc(p.repoUrl)}" rel="noopener">Source code</a></p>
+</section>`,
+  });
+};
+
+const detailBasic = (p) => page({
   title: `${p.name} · ETC LABS`,
   description: `${p.name}: ${p.tagline} ${p.description}`.slice(0, 300),
   path: `software/${p.slug}/`,
@@ -250,6 +368,8 @@ const detail = (p) => page({
   </aside>
 </section>`,
 });
+
+const detail = (p) => (p.page === "product" ? product(p) : detailBasic(p));
 
 const downloads = page({
   title: "Downloads · ETC LABS",
@@ -287,15 +407,16 @@ const about = page({
 });
 
 const contact = page({
-  title: "Contact · ETC LABS",
-  description: "Get in touch with ETC LABS by email or on Instagram.",
+  title: "Support · ETC LABS",
+  description: "Help and community for ETC LABS software: Discord, email, Instagram and GitHub issues.",
   path: "contact/",
   body: `
-<section class="page-head"><p class="eyebrow">Contact</p><h1>Say hello</h1></section>
+<section class="page-head"><p class="eyebrow">Support</p><h1>We're here to help</h1><p class="lede">Questions, problems or ideas: the Discord community is the fastest way to reach us and other people using our apps.</p></section>
 <section class="contact">
+  <a class="contact-card" href="https://discord.gg/dBdV8BDQQB" rel="noopener"><span class="muted small">Discord community</span><strong>Join the ETC LABS Discord</strong></a>
   <a class="contact-card" href="mailto:etcofficials28@gmail.com"><span class="muted small">Email</span><strong>etcofficials28@gmail.com</strong></a>
   <a class="contact-card" href="https://www.instagram.com/etcofficials?bqrl=MWw0N3RydTVxemR1Mw==" rel="noopener"><span class="muted small">Instagram</span><strong>@etcofficials</strong></a>
-  <p class="muted">Found a bug? Each project has an issue tracker on GitHub, linked from its page.</p>
+  <p class="muted">Found a bug? Each app has an issue tracker on GitHub, linked from its page. Include your app version and device.</p>
 </section>`,
 });
 

@@ -34,7 +34,125 @@
         "Windows": "Windows 10 or 11, 64-bit, about 450 MB of disk"
       },
       "logo": "assets/logos/replay.png",
-      "license": "GPL-3.0"
+      "license": "GPL-3.0",
+      "page": "product",
+      "screens": {
+        "phone": [
+          [
+            "android-home.jpg",
+            "Home, with suggestions picked for you"
+          ],
+          [
+            "android-player.jpg",
+            "Now Playing"
+          ],
+          [
+            "android-lyrics.jpg",
+            "Lyrics, synced line by line or word by word"
+          ],
+          [
+            "android-recap.jpg",
+            "Your December Recap"
+          ],
+          [
+            "android-search.jpg",
+            "Search by mood and genre"
+          ],
+          [
+            "android-ai-playlists.jpg",
+            "AI playlists and moods"
+          ],
+          [
+            "android-home-colours.jpg",
+            "Home takes the colours of the song playing"
+          ],
+          [
+            "android-settings.jpg",
+            "Settings"
+          ]
+        ],
+        "desktop": [
+          [
+            "windows-home.jpg",
+            "REPLAY for Windows"
+          ]
+        ]
+      },
+      "featureGroups": [
+        {
+          "title": "Discover",
+          "items": [
+            "Suggested for You, with the reason behind every pick",
+            "New Releases, Trending and mixes from your own listening: Super Mix, the Daylist, moods and genres",
+            "Type a few words and REPLAY makes a mix from them",
+            "Up Next recommends songs for the one that's playing"
+          ]
+        },
+        {
+          "title": "Your library",
+          "items": [
+            "Liked songs, saved albums and artists",
+            "Playlists you create, rename and reorder",
+            "Your full listening history",
+            "A December Recap of your month, from your real listening"
+          ]
+        },
+        {
+          "title": "Together",
+          "items": [
+            "Listen Along: friends join what you're playing, in sync, from a code or a link",
+            "Blend: one shared playlist from several people's tastes",
+            "Your Discord status shows the song you're listening to"
+          ]
+        },
+        {
+          "title": "Everywhere you listen",
+          "items": [
+            "One ETC Account keeps likes, playlists and history the same on Android and Windows",
+            "Word-by-word synced lyrics and colours taken from the artwork",
+            "Updates arrive inside the app, checked before they install",
+            "Free, with no ads"
+          ]
+        }
+      ],
+      "install": {
+        "Android": [
+          "Download the APK on your phone.",
+          "Open it. If Android asks, allow installing apps from your browser or file manager.",
+          "Open REPLAY, then sign in or continue without an account."
+        ],
+        "Windows": [
+          "Download the installer.",
+          "Run it. REPLAY installs for your Windows account only, without administrator rights.",
+          "Open REPLAY from the Start menu, then sign in or continue without an account."
+        ]
+      },
+      "faq": [
+        [
+          "Is REPLAY free?",
+          "Yes. REPLAY is free, has no ads and no paid features."
+        ],
+        [
+          "Do I need an account?",
+          "No. Everything works on one device without an account. An ETC Account keeps your likes, playlists and history the same on your phone and your PC."
+        ],
+        [
+          "How do I update?",
+          "REPLAY tells you when a new version is out and installs it after you agree. You can also check any time in Settings, About REPLAY."
+        ],
+        [
+          "Can I listen with friends?",
+          "Yes. Start Listen Along, share the code or link, and friends on Android or Windows hear the same song at the same moment."
+        ],
+        [
+          "Why does Windows warn me when I install?",
+          "The Windows installer isn't code-signed yet, so SmartScreen may ask before the first install. Every file's SHA-256 checksum is published with its release."
+        ],
+        [
+          "Is REPLAY open source?",
+          "Yes, under GPL-3.0. The source and every release are on GitHub."
+        ]
+      ]
     },
     {
       "slug": "gpufusion",
