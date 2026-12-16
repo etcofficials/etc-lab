@@ -75,6 +75,13 @@ const href = (p) => BASE + p;
 const monogram = (name) => name.replace(/[^A-Za-z0-9 ]/g, "").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
 // release notes: a small, safe Markdown subset (headings, lists, bold, code, links)
+// the credit footer every REPLAY release carries is shown once, in the page's Source panel, not repeated per release
+const notesOf = (text) => String(text ?? "").replace(/\r/g, "").replace(/\n*---\s*\n+REPLAY is free software under GPL-3\.0, developed by ETC LABS[^\n]*\s*$/, "").replace(/ETC Labs/g, "ETC LABS");
+
+// a product page lists its stable releases, newest six (all of them when there is no stable release yet); the full
+// history, betas included, stays on GitHub and on the Updates page
+const shownReleases = (p) => { const stable = p.releases.filter((r) => !r.prerelease); return (stable.length ? stable : p.releases).slice(0, 6); };
+
 function md(text) {
   const lines = esc(text).split(/\r?\n/);
   let html = "", inList = false;
@@ -229,7 +236,7 @@ const detail = (p) => page({
     <p class="big">${esc(p.description)}</p>
     <h2>Features</h2><ul class="features">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
     <h2>Release history</h2>
-    ${p.releases.length ? p.releases.map((r) => `<details class="release"${r === p.latest ? " open" : ""}><summary><strong>${esc(r.name)}</strong> <span class="muted">${esc(r.tag)} · ${fmtDate(r.date)}${r.prerelease ? " · pre-release" : ""}</span></summary><div class="notes">${md(r.notes) || '<p class="muted">No release notes.</p>'}</div>${r.assets.length ? `<ul class="assets">${r.assets.map((a) => `<li><a href="${esc(a.url)}">${esc(a.name)}</a> <span class="muted">${fmtSize(a.size)}</span></li>`).join("")}</ul>` : ""}<a class="small" href="${esc(r.url)}" rel="noopener">On GitHub →</a></details>`).join("") : `<p class="muted">No releases published yet.</p>`}
+    ${p.releases.length ? shownReleases(p).map((r) => `<details class="release"${r === p.latest ? " open" : ""}><summary><strong>${esc(r.name)}</strong> <span class="muted">${esc(r.tag)} · ${fmtDate(r.date)}${r.prerelease ? " · pre-release" : ""}</span></summary><div class="notes">${md(notesOf(r.notes)) || '<p class="muted">No release notes.</p>'}</div>${r.assets.length ? `<ul class="assets">${r.assets.map((a) => `<li><a href="${esc(a.url)}">${esc(a.name)}</a> <span class="muted">${fmtSize(a.size)}</span></li>`).join("")}</ul>` : ""}<a class="small" href="${esc(r.url)}" rel="noopener">On GitHub →</a></details>`).join("") : `<p class="muted">No releases published yet.</p>`}
   </div>
   <aside class="detail-side">
     <div class="panel">
@@ -239,7 +246,7 @@ const detail = (p) => page({
       ${(p.latest?.assets ?? []).some((a) => a.kind === "Checksums") ? `<p class="small muted">Checksums are attached to the release.</p>` : ""}
     </div>
     <div class="panel"><h2>Requirements</h2><dl>${Object.entries(p.requirements ?? {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
-    <div class="panel"><h2>Source</h2><p><a href="${esc(p.repoUrl)}" rel="noopener">github.com/${owner}/${esc(p.repo)}</a></p>${p.license ? `<p class="muted small">License: ${esc(p.license)}</p>` : ""}<p class="small"><a href="${esc(p.repoUrl)}#readme" rel="noopener">Documentation (README)</a> · <a href="${esc(p.repoUrl)}/issues" rel="noopener">Known issues</a></p></div>
+    <div class="panel"><h2>Source</h2><p><a href="${esc(p.repoUrl)}" rel="noopener">github.com/${owner}/${esc(p.repo)}</a></p>${p.license ? `<p class="muted small">License: ${esc(p.license)}</p>` : ""}${p.slug === "replay" ? `<p class="muted small">Developed by ETC LABS from the open-source Mochy Music project by realidkroo (GPL-3.0). <a href="https://github.com/${owner}/REPLAY#license-and-acknowledgements" rel="noopener">Acknowledgements</a></p>` : ""}<p class="small"><a href="${esc(p.repoUrl)}#readme" rel="noopener">Documentation (README)</a> · <a href="${esc(p.repoUrl)}/issues" rel="noopener">Known issues</a></p></div>
   </aside>
 </section>`,
 });
@@ -259,7 +266,7 @@ const updatesPage = page({
   path: "updates/",
   body: `
 <section class="page-head"><p class="eyebrow">Updates</p><h1>What's new</h1></section>
-<section class="updates">${updates.slice(0, 30).map(({ p, r }) => `<article class="update"><time>${fmtDate(r.date)}</time><div><h3><a href="${href(`software/${p.slug}/`)}">${esc(p.name)}</a> <span class="muted">${esc(r.tag)}</span></h3><div class="notes clamp">${md(r.notes) || '<p class="muted">No release notes.</p>'}</div><a class="small" href="${esc(r.url)}" rel="noopener">Full release →</a></div></article>`).join("") || '<p class="muted">No releases yet.</p>'}</section>`,
+<section class="updates">${updates.slice(0, 30).map(({ p, r }) => `<article class="update"><time>${fmtDate(r.date)}</time><div><h3><a href="${href(`software/${p.slug}/`)}">${esc(p.name)}</a> <span class="muted">${esc(r.tag)}</span></h3><div class="notes clamp">${md(notesOf(r.notes)) || '<p class="muted">No release notes.</p>'}</div><a class="small" href="${esc(r.url)}" rel="noopener">Full release →</a></div></article>`).join("") || '<p class="muted">No releases yet.</p>'}</section>`,
 });
 
 const about = page({
